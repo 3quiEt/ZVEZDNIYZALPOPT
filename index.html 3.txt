@@ -1,0 +1,2501 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Звёздный Залп — Каталог салютов</title>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-night: #0b0e17;
+      --bg-card: #131826;
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --border-gold: rgba(251, 191, 36, 0.55);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --gold: #fbbf24;
+      --gold-dark: #f59e0b;
+      --crimson: #ef4444;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-night);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(251, 191, 36, 0.08) 0%, transparent 35%),
+        radial-gradient(circle at 85% 20%, rgba(239, 68, 68, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(56, 189, 248, 0.05) 0%, transparent 45%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Фоновый слой звёзд */
+    .stars {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background-image:
+        radial-gradient(1px 1px at 20px 30px, #ffffff, rgba(0, 0, 0, 0)),
+        radial-gradient(1.5px 1.5px at 80px 120px, #fbbf24, rgba(0, 0, 0, 0)),
+        radial-gradient(1px 1px at 160px 60px, #ffffff, rgba(0, 0, 0, 0)),
+        radial-gradient(1.2px 1.2px at 250px 190px, #fde68a, rgba(0, 0, 0, 0)),
+        radial-gradient(1px 1px at 320px 90px, #ffffff, rgba(0, 0, 0, 0));
+      background-repeat: repeat;
+      background-size: 360px 240px;
+      opacity: 0.25;
+      pointer-events: none;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 20px 96px;
+    }
+
+    /* Шапка */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 28px;
+      margin-bottom: 36px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-wrap {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--gold), var(--crimson));
+      padding: 1.5px;
+      flex-shrink: 0;
+      box-shadow: 0 10px 25px -8px rgba(239, 68, 68, 0.35);
+    }
+
+    .logo-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 14.5px;
+      background: var(--bg-night);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+    }
+
+    .brand-title {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #ffffff, #fef3c7, var(--gold));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      line-height: 1.2;
+    }
+
+    .brand-subtitle {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.85rem;
+      color: #cbd5e1;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 10px var(--gold);
+    }
+
+    .cart-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      background: rgba(251, 191, 36, 0.14);
+      color: var(--gold);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .cart-btn:hover {
+      background: linear-gradient(90deg, var(--gold), var(--gold-dark));
+      color: var(--bg-night);
+    }
+
+    .cart-count {
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: var(--bg-night);
+      font-size: 0.75rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cart-btn:hover .cart-count {
+      background: var(--bg-night);
+      color: var(--gold);
+    }
+
+    /* Фиксированная корзина при скролле */
+    .floating-cart-btn {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 900;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(251, 191, 36, 0.65);
+      background: linear-gradient(90deg, var(--gold), var(--gold-dark));
+      color: var(--bg-night);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55), 0 0 20px rgba(251, 191, 36, 0.35);
+      transition: transform 0.18s ease, filter 0.2s ease;
+    }
+
+    .floating-cart-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.05);
+    }
+
+    .floating-cart-btn .cart-count {
+      background: var(--bg-night);
+      color: var(--gold);
+      min-width: 22px;
+      height: 22px;
+    }
+
+    /* Заголовок каталога и фильтры */
+    .catalog-head {
+      margin-bottom: 24px;
+    }
+
+    .catalog-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .catalog-desc {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      max-width: 640px;
+    }
+
+    .filters-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 26px;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: rgba(19, 24, 38, 0.85);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .filters-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .search-input {
+      flex: 1 1 240px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: rgba(11, 14, 23, 0.85);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--border-gold);
+    }
+
+    .filters-label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .shots-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(11, 14, 23, 0.75);
+      color: #cbd5e1;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .filter-chip:hover {
+      border-color: var(--border-gold);
+      color: var(--gold);
+    }
+
+    .filter-chip.is-active {
+      background: linear-gradient(90deg, var(--gold), var(--gold-dark));
+      color: var(--bg-night);
+      border-color: transparent;
+    }
+
+    /* Сетка карточек */
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    @media (max-width: 1024px) {
+      .catalog-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .catalog-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+      .container {
+        padding: 20px 16px 92px;
+      }
+      .floating-cart-btn {
+        right: 16px;
+        bottom: 16px;
+        padding: 12px 16px;
+      }
+    }
+
+    /* Карточка салюта */
+    .firework-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .firework-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--border-gold);
+      box-shadow: 0 20px 40px -15px rgba(251, 191, 36, 0.18), 0 0 20px -5px rgba(239, 68, 68, 0.15);
+    }
+
+    .card-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: #0d1021;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .firework-card:hover .card-media img {
+      transform: scale(1.05);
+    }
+
+    .shots-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--gold);
+      background: rgba(11, 14, 23, 0.82);
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      backdrop-filter: blur(8px);
+      pointer-events: none;
+    }
+
+    .card-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.3;
+    }
+
+    .card-price {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--gold);
+      white-space: nowrap;
+      margin-top: 2px;
+    }
+
+    .card-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .card-actions {
+      margin-top: auto;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
+
+    .btn-details {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(30, 41, 59, 0.85);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-details:hover {
+      background: linear-gradient(90deg, var(--gold), var(--gold-dark));
+      color: var(--bg-night);
+      border-color: transparent;
+      box-shadow: 0 10px 20px -8px rgba(251, 191, 36, 0.45);
+    }
+
+    .btn-card-cart {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      background: rgba(251, 191, 36, 0.14);
+      color: var(--gold);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .btn-card-cart:hover {
+      background: linear-gradient(90deg, var(--gold), var(--gold-dark));
+      color: var(--bg-night);
+      border-color: transparent;
+    }
+
+    /* Заглушка изображения при отсутствии файла */
+    .img-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 16px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(251, 191, 36, 0.14), transparent 55%),
+        radial-gradient(circle at 75% 75%, rgba(239, 68, 68, 0.12), transparent 50%),
+        #0d1021;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+
+    .img-fallback code {
+      color: var(--gold);
+      background: rgba(251, 191, 36, 0.1);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+    }
+
+    /* Подвал */
+    .footer {
+      margin-top: 56px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-subtle);
+      text-align: center;
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+
+    /* Модальное окно */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(5, 7, 13, 0.8);
+      backdrop-filter: blur(6px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .modal-overlay.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .modal-dialog {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--bg-card);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.7);
+      transform: scale(0.95) translateY(14px);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-overlay.is-open .modal-dialog {
+      transform: scale(1) translateY(0);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 10;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(11, 14, 23, 0.85);
+      color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      pointer-events: auto;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .modal-close:hover {
+      background: var(--crimson);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .modal-media {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: #0d1021;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .modal-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .modal-body {
+      padding: 24px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .modal-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .modal-price {
+      flex-shrink: 0;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--gold);
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.3);
+    }
+
+    .modal-description {
+      font-size: 0.92rem;
+      color: #cbd5e1;
+      margin-bottom: 22px;
+      line-height: 1.6;
+    }
+
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .spec-box {
+      background: rgba(11, 14, 23, 0.9);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 8px;
+      text-align: center;
+    }
+
+    .spec-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .spec-value {
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .spec-value.gold { color: var(--gold); }
+    .spec-value.crimson { color: var(--crimson); }
+
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-add-cart {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: 14px 20px;
+      border: none;
+      border-radius: var(--radius-md);
+      background: linear-gradient(90deg, var(--gold), var(--gold-dark));
+      color: var(--bg-night);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      pointer-events: auto;
+      box-shadow: 0 10px 24px -8px rgba(251, 191, 36, 0.45);
+      transition: transform 0.15s ease, filter 0.2s ease;
+    }
+
+    .btn-add-cart:hover {
+      filter: brightness(1.06);
+    }
+
+    .btn-add-cart:active {
+      transform: scale(0.99);
+    }
+
+    .btn-ok {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: 12px 20px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: var(--radius-md);
+      background: rgba(30, 41, 59, 0.85);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      pointer-events: auto;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-ok:hover {
+      background: rgba(51, 65, 85, 0.95);
+    }
+
+    .btn-ok:active {
+      transform: scale(0.99);
+    }
+
+    /* Корзина */
+    .cart-dialog {
+      max-width: 580px;
+    }
+
+    .cart-header {
+      padding: 22px 64px 16px 24px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .cart-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+
+    .cart-subtitle {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .cart-list {
+      padding: 16px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 55vh;
+      overflow-y: auto;
+    }
+
+    .cart-empty {
+      padding: 36px 16px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: rgba(11, 14, 23, 0.78);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .cart-item-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .cart-item-name {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .cart-item-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .cart-item-price {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+
+    .qty-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qty-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(30, 41, 59, 0.95);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .qty-btn:hover {
+      background: var(--gold);
+      color: var(--bg-night);
+      border-color: transparent;
+    }
+
+    .qty-value {
+      min-width: 22px;
+      text-align: center;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .cart-remove {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 8px;
+    }
+
+    .cart-remove:hover {
+      color: var(--crimson);
+      background: rgba(239, 68, 68, 0.12);
+    }
+
+    .cart-footer {
+      padding: 18px 24px 24px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .cart-total-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .cart-total-value {
+      color: var(--gold);
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .cart-footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-whatsapp {
+      flex: 1 1 100%;
+      padding: 13px 18px;
+      border: none;
+      border-radius: var(--radius-md);
+      background: linear-gradient(90deg, #22c55e, #16a34a);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      transition: filter 0.18s ease, transform 0.15s ease;
+    }
+
+    .btn-whatsapp:hover {
+      filter: brightness(1.06);
+    }
+
+    .btn-whatsapp.is-disabled {
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    .btn-clear-cart {
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      background: rgba(239, 68, 68, 0.12);
+      color: #fca5a5;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-clear-cart:hover {
+      background: rgba(239, 68, 68, 0.25);
+    }
+
+    .cart-footer-actions .btn-ok {
+      flex: 1 1 auto;
+      width: auto;
+    }
+
+    .cart-toast {
+      position: fixed;
+      bottom: 84px;
+      right: 22px;
+      z-index: 2000;
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      background: rgba(19, 24, 38, 0.96);
+      border: 1px solid var(--border-gold);
+      color: var(--text-main);
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .cart-toast.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <div class="logo-wrap" aria-hidden="true">
+          <div class="logo-inner">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+              <circle cx="12" cy="12" r="2" fill="currentColor"/>
+            </svg>
+          </div>
+        </div>
+        <div>
+          <h1 class="brand-title">Звёздный Залп</h1>
+          <p class="brand-subtitle">Батареи салютов и пиротехника для яркого праздника</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="status-badge">
+          <span class="status-dot"></span>
+          <span id="items-count">В наличии: 6 позиций</span>
+        </div>
+        <button id="open-cart-btn" class="cart-btn" type="button" aria-label="Открыть корзину">
+          <span>Корзина</span>
+          <span id="cart-badge" class="cart-count">0</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="catalog-head">
+      <h2 class="catalog-title">Каталог салютов</h2>
+      <p class="catalog-desc">
+        Выберите понравившийся фейерверк и нажмите «Подробнее», чтобы узнать количество залпов, калибр и высоту взлёта.
+      </p>
+    </section>
+
+    <section class="filters-panel" aria-label="Фильтры каталога">
+      <div class="filters-top">
+        <input id="catalog-search" class="search-input" type="search" placeholder="Поиск по названию салюта...">
+        <span id="filtered-count" class="filters-label"></span>
+      </div>
+      <div id="shots-filters" class="shots-filters" role="group" aria-label="Фильтр по залпам"></div>
+    </section>
+
+    <main id="catalog-grid" class="catalog-grid" aria-label="Список салютов"></main>
+
+    <footer class="footer">
+      <p>© 2026 Звёздный Залп — Каталог пиротехники.</p>
+    </footer>
+  </div>
+
+  <!-- Фиксированная кнопка корзины при скролле -->
+  <button id="floating-cart-btn" class="floating-cart-btn" type="button" aria-label="Открыть корзину">
+    <span>Корзина</span>
+    <span id="floating-cart-badge" class="cart-count">0</span>
+  </button>
+
+  <!-- Модальное окно товара -->
+  <div id="modal-overlay" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <button id="modal-close" class="modal-close" type="button" aria-label="Закрыть окно">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <div id="modal-media" class="modal-media"></div>
+
+      <div class="modal-body">
+        <div class="modal-head">
+          <h3 id="modal-title" class="modal-title"></h3>
+          <span id="modal-price" class="modal-price"></span>
+        </div>
+
+        <p id="modal-description" class="modal-description"></p>
+
+        <div class="specs-grid">
+          <div class="spec-box">
+            <div class="spec-label">Залпы</div>
+            <div id="modal-shots" class="spec-value gold"></div>
+          </div>
+          <div class="spec-box">
+            <div class="spec-label">Калибр</div>
+            <div id="modal-caliber" class="spec-value"></div>
+          </div>
+          <div class="spec-box">
+            <div class="spec-label">Высота</div>
+            <div id="modal-height" class="spec-value crimson"></div>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button id="modal-add-cart" class="btn-add-cart" type="button">Добавить в корзину</button>
+          <button id="modal-ok" class="btn-ok" type="button">Понятно, закрыть</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно корзины -->
+  <div id="cart-overlay" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="cart-title">
+    <div class="modal-dialog cart-dialog">
+      <button id="cart-close" class="modal-close" type="button" aria-label="Закрыть корзину">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <div class="cart-header">
+        <h3 id="cart-title" class="cart-title">Корзина</h3>
+        <p id="cart-subtitle" class="cart-subtitle">Товаров: 0 шт.</p>
+      </div>
+
+      <div id="cart-list" class="cart-list"></div>
+
+      <div class="cart-footer">
+        <div class="cart-total-row">
+          <span>Итого:</span>
+          <span id="cart-total" class="cart-total-value">0 ₸</span>
+        </div>
+        <div class="cart-footer-actions">
+          <button id="cart-whatsapp-btn" class="btn-whatsapp is-disabled" type="button">Оформить заказ в WhatsApp</button>
+          <button id="cart-clear" class="btn-clear-cart" type="button">Очистить</button>
+          <button id="cart-ok" class="btn-ok" type="button">Закрыть корзину</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="cart-toast" class="cart-toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // Замените пути в поле image на свои фотографии (например, в папке images/ рядом с index.html)
+    const fireworks = [
+      {
+        id: 39,
+        name: "БЕНГАЛЬСКИЕ ОГНИ",
+        image: "img/bengalskieogon.jpeg",
+        price: "325 ₸",
+        shots: "6 штук",
+        caliber: "—",
+        height: "до 0.5 м",
+        description: "Классические праздничные огни для создания уютной новогодней атмосферы. Дают ровное золотисто-серебристое искрение с мягким треском."
+      },
+      {
+        id: 40,
+        name: "БЕНГАЛЬСКИЕ СВЕЧИ",
+        image: "img/bengalskiesvechi.jpeg",
+        price: "325 ₸",
+        shots: "6 штук",
+        caliber: "—",
+        height: "до 0.5 м",
+        description: "Традиционные бенгальские свечи с длительным ровным горением и ярким фонтаном серебристых искр."
+      },
+      {
+        id: 14,
+        name: "АЯЗ АТА",
+        image: "img/ajazata.jpg",
+        price: "3 200 ₸",
+        shots: "7 залпов",
+        caliber: "0.8–1.0\" (20–25 мм)",
+        height: "до 20–25 м",
+        description: "Праздничная батарея салютов «Аяз Ата»: красные, зелёные и золотые огни с мерцающим шлейфом."
+      },
+      {
+        id: 27,
+        name: "ЯЗЫК ДРАКОНА",
+        image: "img/yazikdrakona.jpg",
+        price: "4 500 ₸",
+        shots: "8 залпов",
+        caliber: "1.2\" (30 мм)",
+        height: "до 35–40 м",
+        description: "Мощный пиротехнический вариант с огненными трассами, широким разлётом и насыщенным треском."
+      },
+      {
+        id: 15,
+        name: "МОРОЗКО",
+        image: "img/morozko2.jpg",
+        price: "3 800₸",
+        shots: "7 залпов",
+        caliber: "0.8\" (20 мм)",
+        height: "до 25 м",
+        description: "Вариант батареи салютов «Морозко» с зимней палитрой: светлые кометы, мерцающие звёзды и плотный финальный залп."
+      },
+      {
+        id: 16,
+        name: "АЗАРТ",
+        image: "img/azart.jpg",
+        price: "3 800 ₸",
+        shots: "7 залпов",
+        caliber: "0.8\" (20 мм)",
+        height: "до 20–30 м",
+        description: "Энергичная батарея салютов «Азарт»: быстрый ритм и яркие многоцветные раскрытия."
+      },
+      {
+        id: 17,
+        name: "ШЫРША-ЁЛКА",
+        image: "img/shirshaelka.jpg",
+        price: "3 800 ₸",
+        shots: "7 залпов",
+        caliber: "0.8–1.0\" (20–25 мм)",
+        height: "до 25–30 м",
+        description: "Новогодняя батарея салютов с акцентом на треск и хвойные оттенки огней: бодрый старт и плотная концовка."
+      },
+      {
+        id: 26,
+        name: "СИМФОНИЯ ОГНЯ",
+        image: "img/simfoniyaognya.jpg",
+        price: "2 600 ₸",
+        shots: "8 залпов",
+        caliber: "1.1\" (25–35 мм)",
+        height: "до 45–50 м",
+        description: "Эффектная батарея салютов «Симфония огня»: согласованные раскрытия, золотые нити и выраженный финал."
+      },
+      {
+        id: 41,
+        name: "ЯРКИХ САЛЮТОВ",
+        image: "img/yarkihsalutov.jpeg",
+        price: "5 600 ₸",
+        shots: "8 залпов",
+        caliber: "0.8\" (20 мм)",
+        height: "до 20–25 м",
+        description: "Компактная праздничная батарея с контрастными разноцветными сферами, золотым мерцанием и бодрым завершением."
+      },
+      {
+        id: 35,
+        name: "ДЖЕКПОТ",
+        image: "img/jackpot.jpg",
+        price: "7 800 ₸",
+        shots: "9 залпов",
+        caliber: "1.2\" (30 мм)",
+        height: "до 40–45 м",
+        description: "Крупная батарея салютов «Джекпот»: насыщенные раскрытия, парча и эффектный финал."
+      },
+      {
+        id: 22,
+        name: "MERRY CHRISTMAS",
+        image: "img/merrychristmas.jpg",
+        price: "6 400 ₸",
+        shots: "19 залпов",
+        caliber: "0.8–1.0\" (20–25 мм)",
+        height: "до 25–30 м",
+        description: "Праздничная батарея салютов в рождественской палитре: красно-зелёные огни, золотые звёзды и трещащий аккорд."
+      },
+      {
+        id: 24,
+        name: "ВЕСЁЛЫЙ ПИРОТЕХНИК",
+        image: "img/veseliypirotehnik.jpg",
+        price: "4 800 ₸",
+        shots: "10 залпов",
+        caliber: "0.8–1.0\" (20–25 мм)",
+        height: "до 25–30 м",
+        description: "Батарея салютов для весёлой компании: частые разноцветные вылеты, треск и плотное завершение."
+      },
+      {
+        id: 34,
+        name: "НОВОГОДНИЕ ИГРУШКИ",
+        image: "img/novogondieigrushki.jpg",
+        price: "8 700 ₸",
+        shots: "10 залпов",
+        caliber: "0.8–1.0\" (20–25 мм)",
+        height: "до 25–30 м",
+        description: "Праздничная батарея салютов с разноцветными сферами, мерцающими звёздами и мягким треском."
+      },
+      {
+        id: 3,
+        name: "СНЕГОВИК",
+        image: "img/snegovik.jpeg",
+        price: "10 000 ₸",
+        shots: "16 залпов",
+        caliber: "1.0\" (25 мм)",
+        height: "до 20–30 м",
+        description: "Праздничная батарея в зимнем оформлении: серебристые и цветные огни с трещащими концовками."
+      },
+      {
+        id: 11,
+        name: "БИГ БУМ",
+        image: "img/bigbum.jpg",
+        price: "8 000 ₸",
+        shots: "16 залпов",
+        caliber: "0.8\" (20 мм)",
+        height: "до 20–35 м",
+        description: "Батарея салютов «Биг бум»: красные звёзды с хвостами, парчовые короны и трещащие облака."
+      },
+      {
+        id: 58,
+        name: "ЧУДО НОВОГОДНЕГО САЛЮТА",
+        image: "img/chudonovogodnegosalyta.jpg",
+        price: "10 000 ₸",
+        shots: "100 залпов",
+        caliber: "1.0\" (25 мм)",
+        height: "до 30–35 м",
+        description: "Большой новогодний микс-салют с чередованием цветных хризантем, искристых комет и финального залпа."
+      },
+      {
+        id: 59,
+        name: "ЧУДО НОВОГОДНЕГО САЛЮТА",
+        image: "img/chudonovogodnegosalyta.jpg",
+        price: "10 000 ₸",
+        shots: "100 залпов",
+        caliber: "1.0\" (25 мм)",
+        height: "до 30–35 м",
+        description: "Большой новогодний микс-салют с чередованием цветных хризантем, искристых комет и финального залпа."
+      },
+      {
+        id: 60,
+        name: "ЧУДО НОВОГОДНЕГО САЛЮТА",
+        image: "img/chudonovogodnegosalyta.jpg",
+        price: "10 000 ₸",
+        shots: "100 залпов",
+        caliber: "1.0\" (25 мм)",
+        height: "до 30–35 м",
+        description: "Большой новогодний микс-салют с чередованием цветных хризантем, искристых комет и финального залпа."
+      },
+      {
+        id: 61,
+        name: "ЧУДО НОВОГОДНЕГО САЛЮТА",
+        image: "img/chudonovogodnegosalyta.jpg",
+        price: "10 000 ₸",
+        shots: "100 залпов",
+        caliber: "1.0\" (25 мм)",
+        height: "до 30–35 м",
+        description: "Большой новогодний микс-салют с чередованием цветных хризантем, искристых комет и финального залпа."
+      },
+      {
+        id: 62,
+        name: "ЧУДО НОВОГОДНЕГО САЛЮТА",
+        image: "img/chudonovogodnegosalyta.jpg",
+        price: "10 000 ₸",
+        shots: "100 залпов",
+        caliber: "1.0\" (25 мм)",
+        height: "до 30–35 м",
+        description: "Большой новогодний микс-салют с чередованием цветных хризантем, искристых комет и финального залпа."
+      },
+      {
+        id: 63,
+        name: "ЧУДО НОВОГОДНЕГО САЛЮТА",
+        image: "img/chudonovogodnegosalyta.jpg",
+        price: "10 000 ₸",
+        shots: "100 залпов",
+        caliber: "1.0\" (25 мм)",
+        height: "до 30–35 м",
+        description: "Большой новогодний микс-салют с чередованием цветных хризантем, искристых комет и финального залпа."
+      },
+      {
+        id: 64,
+        name: "ЧУДО НОВОГОДНЕГО САЛЮТА",
+        image: "img/chudonovogodnegosalyta.jpg",
+        price: "10 000 ₸",
+        shots: "100 залпов",
+        caliber: "1.0\" (25 мм)",
+        height: "до 30–35 м",
+        description: "Большой новогодний микс-салют с чередованием цветных хризантем, искристых комет и финального залпа."
+      },
+      {
+        id: 65,
+        name: "ЧУДО НОВОГОДНЕГО САЛЮТА",
+        image: "img/chudonovogodnegosalyta.jpg",
+        price: "10 000 ₸",
+        shots: "100 залпов",
+        caliber: "1.0\" (25 мм)",
+        height: "до 30–35 м",
+        description: "Большой новогодний микс-салют с чередованием цветных хризантем, искристых комет и финального залпа."
+      },
+      {
+        id: 66,
+        name: "ЧУДО НОВОГОДНЕГО САЛЮТА",
+        image: "img/chudonovogodnegosalyta.jpg",
+        price: "10 000 ₸",
+        shots: "100 залпов",
+        caliber: "1.0\" (25 мм)",
+        height: "до 30–35 м",
+        description: "Большой новогодний микс-салют с чередованием цветных хризантем, искристых комет и финального залпа."
+      },
+      {
+        id: 67,
+        name: "ЧУДО НОВОГОДНЕГО САЛЮТА",
+        image: "img/chudonovogodnegosalyta.jpg",
+        price: "10 000 ₸",
+        shots: "100 залпов",
+        caliber: "1.0\" (25 мм)",
+        height: "до 30–35 м",
+        description: "Большой новогодний микс-салют с чередованием цветных хризантем, искристых комет и финального залпа."
+      },
+      {
+        id: 68,
+        name: "ЧУДО НОВОГОДНЕГО САЛЮТА",
+        image: "img/chudonovogodnegosalyta.jpg",
+        price: "10 000 ₸",
+        shots: "100 залпов",
+        caliber: "1.0\" (25 мм)",
+        height: "до 30–35 м",
+        description: "Большой новогодний микс-салют с чередованием цветных хризантем, искристых комет и финального залпа."
+      },
+      {
+        id: 69,
+        name: "ЧУДО НОВОГОДНЕГО САЛЮТА",
+        image: "img/chudonovogodnegosalyta.jpg",
+        price: "10 000 ₸",
+        shots: "100 залпов",
+        caliber: "1.0\" (25 мм)",
+        height: "до 30–35 м",
+        description: "Большой новогодний микс-салют с чередованием цветных хризантем, искристых комет и финального залпа."
+      },
+      {
+        id: 70,
+        name: "ЧУДО НОВОГОДНЕГО САЛЮТА",
+        image: "img/chudonovogodnegosalyta.jpg",
+        price: "10 000 ₸",
+        shots: "100 залпов",
+        caliber: "1.0\" (25 мм)",
+        height: "до 30–35 м",
+        description: "Большой новогодний микс-салют с чередованием цветных хризантем, искристых комет и финального залпа."
+      },
+      {
+        id: 71,
+        name: "ЧУДО НОВОГОДНЕГО САЛЮТА",
+        image: "img/chudonovogodnegosalyta.jpg",
+        price: "10 000 ₸",
+        shots: "100 залпов",
+        caliber: "1.0\" (25 мм)",
+        height: "до 30–35 м",
+        description: "Большой новогодний микс-салют с чередованием цветных хризантем, искристых комет и финального залпа."
+      },
+      {
+        id: 72,
+        name: "ЧУДО НОВОГОДНЕГО САЛЮТА",
+        image: "img/chudonovogodnegosalyta.jpg",
+        price: "10 000 ₸",
+        shots: "100 залпов",
+        caliber: "1.0\" (25 мм)",
+        height: "до 30–35 м",
+        description: "Большой новогодний микс-салют с чередованием цветных хризантем, искристых комет и финального залпа."
+      },
+      {
+        id: 73,
+        name: "ЧУДО НОВОГОДНЕГО САЛЮТА",
+        image: "img/chudonovogodnegosalyta.jpg",
+        price: "10 000 ₸",
+        shots: "100 залпов",
+        caliber: "1.0\" (25 мм)",
+        height: "до 30–35 м",
+        description: "Большой новогодний микс-салют с чередованием цветных хризантем, искристых комет и финального залпа."
+      },
+      {
+        id: 74,
+        name: "ЧУДО НОВОГОДНЕГО САЛЮТА",
+        image: "img/chudonovogodnegosalyta.jpg",
+        price: "10 000 ₸",
+        shots: "100 залпов",
+        caliber: "1.0\" (25 мм)",
+        height: "до 30–35 м",
+        description: "Большой новогодний микс-салют с чередованием цветных хризантем, искристых комет и финального залпа."
+      },
+      {
+        id: 75,
+        name: "ЧУДО НОВОГОДНЕГО САЛЮТА",
+        image: "img/chudonovogodnegosalyta.jpg",
+        price: "10 000 ₸",
+        shots: "100 залпов",
+        caliber: "1.0\" (25 мм)",
+        height: "до 30–35 м",
+        description: "Большой новогодний микс-салют с чередованием цветных хризантем, искристых комет и финального залпа."
+      },
+      {
+        id: 76,
+        name: "ЧУДО НОВОГОДНЕГО САЛЮТА",
+        image: "img/chudonovogodnegosalyta.jpg",
+        price: "10 000 ₸",
+        shots: "100 залпов",
+        caliber: "1.0\" (25 мм)",
+        height: "до 30–35 м",
+        description: "Большой новогодний микс-салют с чередованием цветных хризантем, искристых комет и финального залпа."
+      },
+      {
+        id: 77,
+        name: "ЧУДО НОВОГОДНЕГО САЛЮТА",
+        image: "img/chudonovogodnegosalyta.jpg",
+        price: "10 000 ₸",
+        shots: "100 залпов",
+        caliber: "1.0\" (25 мм)",
+        height: "до 30–35 м",
+        description: "Большой новогодний микс-салют с чередованием цветных хризантем, искристых комет и финального залпа."
+      },
+      {
+        id: 78,
+        name: "ЧУДО НОВОГОДНЕГО САЛЮТА",
+        image: "img/chudonovogodnegosalyta.jpg",
+        price: "10 000 ₸",
+        shots: "100 залпов",
+        caliber: "1.0\" (25 мм)",
+        height: "до 30–35 м",
+        description: "Большой новогодний микс-салют с чередованием цветных хризантем, искристых комет и финального залпа."
+      },
+      {
+        id: 79,
+        name: "ЧУДО НОВОГОДНЕГО САЛЮТА",
+        image: "img/chudonovogodnegosalyta.jpg",
+        price: "10 000 ₸",
+        shots: "100 залпов",
+        caliber: "1.0\" (25 мм)",
+        height: "до 30–35 м",
+        description: "Большой новогодний микс-салют с чередованием цветных хризантем, искристых комет и финального залпа."
+      },
+      {
+        id: 80,
+        name: "ЧУДО НОВОГОДНЕГО САЛЮТА",
+        image: "img/chudonovogodnegosalyta.jpg",
+        price: "10 000 ₸",
+        shots: "100 залпов",
+        caliber: "1.0\" (25 мм)",
+        height: "до 30–35 м",
+        description: "Большой новогодний микс-салют с чередованием цветных хризантем, искристых комет и финального залпа."
+      },
+      {
+        id: 81,
+        name: "ЧУДО НОВОГОДНЕГО САЛЮТА",
+        image: "img/chudonovogodnegosalyta.jpg",
+        price: "10 000 ₸",
+        shots: "100 залпов",
+        caliber: "1.0\" (25 мм)",
+        height: "до 30–35 м",
+        description: "Большой новогодний микс-салют с чередованием цветных хризантем, искристых комет и финального залпа."
+      },
+      {
+        id: 82,
+        name: "ЧУДО НОВОГОДНЕГО САЛЮТА",
+        image: "img/chudonovogodnegosalyta.jpg",
+        price: "10 000 ₸",
+        shots: "100 залпов",
+        caliber: "1.0\" (25 мм)",
+        height: "до 30–35 м",
+        description: "Большой новогодний микс-салют с чередованием цветных хризантем, искристых комет и финального залпа."
+      },
+      {
+        id: 83,
+        name: "ЧУДО НОВОГОДНЕГО САЛЮТА",
+        image: "img/chudonovogodnegosalyta.jpg",
+        price: "10 000 ₸",
+        shots: "100 залпов",
+        caliber: "1.0\" (25 мм)",
+        height: "до 30–35 м",
+        description: "Большой новогодний микс-салют с чередованием цветных хризантем, искристых комет и финального залпа."
+      },
+      {
+        id: 84,
+        name: "ЧУДО НОВОГОДНЕГО САЛЮТА",
+        image: "img/chudonovogodnegosalyta.jpg",
+        price: "10 000 ₸",
+        shots: "100 залпов",
+        caliber: "1.0\" (25 мм)",
+        height: "до 30–35 м",
+        description: "Большой новогодний микс-салют с чередованием цветных хризантем, искристых комет и финального залпа."
+      },
+      {
+        id: 85,
+        name: "ЧУДО НОВОГОДНЕГО САЛЮТА",
+        image: "img/chudonovogodnegosalyta.jpg",
+        price: "10 000 ₸",
+        shots: "100 залпов",
+        caliber: "1.0\" (25 мм)",
+        height: "до 30–35 м",
+        description: "Большой новогодний микс-салют с чередованием цветных хризантем, искристых комет и финального залпа."
+      },
+      {
+        id: 86,
+        name: "ЧУДО НОВОГОДНЕГО САЛЮТА",
+        image: "img/chudonovogodnegosalyta.jpg",
+        price: "10 000 ₸",
+        shots: "100 залпов",
+        caliber: "1.0\" (25 мм)",
+        height: "до 30–35 м",
+        description: "Большой новогодний микс-салют с чередованием цветных хризантем, искристых комет и финального залпа."
+      },
+      {
+        id: 87,
+        name: "ЧУДО НОВОГОДНЕГО САЛЮТА",
+        image: "img/chudonovogodnegosalyta.jpg",
+        price: "10 000 ₸",
+        shots: "100 залпов",
+        caliber: "1.0\" (25 мм)",
+        height: "до 30–35 м",
+        description: "Большой новогодний микс-салют с чередованием цветных хризантем, искристых комет и финального залпа."
+      },
+      {
+        id: 88,
+        name: "ЧУДО НОВОГОДНЕГО САЛЮТА",
+        image: "img/chudonovogodnegosalyta.jpg",
+        price: "10 000 ₸",
+        shots: "100 залпов",
+        caliber: "1.0\" (25 мм)",
+        height: "до 30–35 м",
+        description: "Большой новогодний микс-салют с чередованием цветных хризантем, искристых комет и финального залпа."
+      },
+      {
+        id: 89,
+        name: "ЧУДО НОВОГОДНЕГО САЛЮТА",
+        image: "img/chudonovogodnegosalyta.jpg",
+        price: "10 000 ₸",
+        shots: "100 залпов",
+        caliber: "1.0\" (25 мм)",
+        height: "до 30–35 м",
+        description: "Большой новогодний микс-салют с чередованием цветных хризантем, искристых комет и финального залпа."
+      },
+      {
+        id: 90,
+        name: "ЧУДО НОВОГОДНЕГО САЛЮТА",
+        image: "img/chudonovogodnegosalyta.jpg",
+        price: "10 000 ₸",
+        shots: "100 залпов",
+        caliber: "1.0\" (25 мм)",
+        height: "до 30–35 м",
+        description: "Большой новогодний микс-салют с чередованием цветных хризантем, искристых комет и финального залпа."
+      },
+      {
+        id: 91,
+        name: "ЧУДО НОВОГОДНЕГО САЛЮТА",
+        image: "img/chudonovogodnegosalyta.jpg",
+        price: "10 000 ₸",
+        shots: "100 залпов",
+        caliber: "1.0\" (25 мм)",
+        height: "до 30–35 м",
+        description: "Большой новогодний микс-салют с чередованием цветных хризантем, искристых комет и финального залпа."
+      },
+      {
+        id: 92,
+        name: "ЧУДО НОВОГОДНЕГО САЛЮТА",
+        image: "img/chudonovogodnegosalyta.jpg",
+        price: "10 000 ₸",
+        shots: "100 залпов",
+        caliber: "1.0\" (25 мм)",
+        height: "до 30–35 м",
+        description: "Большой новогодний микс-салют с чередованием цветных хризантем, искристых комет и финального залпа."
+      },
+      {
+        id: 93,
+        name: "ЧУДО НОВОГОДНЕГО САЛЮТА",
+        image: "img/chudonovogodnegosalyta.jpg",
+        price: "10 000 ₸",
+        shots: "100 залпов",
+        caliber: "1.0\" (25 мм)",
+        height: "до 30–35 м",
+        description: "Большой новогодний микс-салют с чередованием цветных хризантем, искристых комет и финального залпа."
+      },
+      {
+        id: 94,
+        name: "ЧУДО НОВОГОДНЕГО САЛЮТА",
+        image: "img/chudonovogodnegosalyta.jpg",
+        price: "10 000 ₸",
+        shots: "100 залпов",
+        caliber: "1.0\" (25 мм)",
+        height: "до 30–35 м",
+        description: "Большой новогодний микс-салют с чередованием цветных хризантем, искристых комет и финального залпа."
+      },
+      {
+        id: 95,
+        name: "ЧУДО НОВОГОДНЕГО САЛЮТА",
+        image: "img/chudonovogodnegosalyta.jpg",
+        price: "10 000 ₸",
+        shots: "100 залпов",
+        caliber: "1.0\" (25 мм)",
+        height: "до 30–35 м",
+        description: "Большой новогодний микс-салют с чередованием цветных хризантем, искристых комет и финального залпа."
+      },
+      {
+        id: 96,
+        name: "ЧУДО НОВОГОДНЕГО САЛЮТА",
+        image: "img/chudonovogodnegosalyta.jpg",
+        price: "10 000 ₸",
+        shots: "100 залпов",
+        caliber: "1.0\" (25 мм)",
+        height: "до 30–35 м",
+        description: "Большой новогодний микс-салют с чередованием цветных хризантем, искристых комет и финального залпа."
+      },
+      {
+        id: 97,
+        name: "ЧУДО НОВОГОДНЕГО САЛЮТА",
+        image: "img/chudonovogodnegosalyta.jpg",
+        price: "10 000 ₸",
+        shots: "100 залпов",
+        caliber: "1.0\" (25 мм)",
+        height: "до 30–35 м",
+        description: "Большой новогодний микс-салют с чередованием цветных хризантем, искристых комет и финального залпа."
+      },
+      {
+        id: 98,
+        name: "ЧУДО НОВОГОДНЕГО САЛЮТА",
+        image: "img/chudonovogodnegosalyta.jpg",
+        price: "10 000 ₸",
+        shots: "100 залпов",
+        caliber: "1.0\" (25 мм)",
+        height: "до 30–35 м",
+        description: "Большой новогодний микс-салют с чередованием цветных хризантем, искристых комет и финального залпа."
+      },
+      {
+        id: 99,
+        name: "ЧУДО НОВОГОДНЕГО САЛЮТА",
+        image: "img/chudonovogodnegosalyta.jpg",
+        price: "10 000 ₸",
+        shots: "100 залпов",
+        caliber: "1.0\" (25 мм)",
+        height: "до 30–35 м",
+        description: "Большой новогодний микс-салют с чередованием цветных хризантем, искристых комет и финального залпа."
+      },
+      {
+        id: 100,
+        name: "ЧУДО НОВОГОДНЕГО САЛЮТА",
+        image: "img/chudonovogodnegosalyta.jpg",
+        price: "10 000 ₸",
+        shots: "100 залпов",
+        caliber: "1.0\" (25 мм)",
+        height: "до 30–35 м",
+        description: "Большой новогодний микс-салют с чередованием цветных хризантем, искристых комет и финального залпа."
+      },
+      {
+        id: 56,
+        name: "ЗИМНИЙ СЕЗОН",
+        image: "img/zimniysezon.jpeg",
+        price: "10 140 ₸",
+        shots: "16 залпов",
+        caliber: "0.8–1.0\" (20–25 мм)",
+        height: "до 25 м",
+        description: "Компактная новогодняя батарея с серебристыми ивами, голубым мерцанием и мягким треском в финале."
+      },
+      {
+        id: 8,
+        name: "БАЙКОНЫР",
+        image: "img/baikonir.jpg",
+        price: "6 400 ₸",
+        shots: "16 залпов",
+        caliber: "0.8\" (18–20 мм)",
+        height: "до 15–20 м",
+        description: "Компактная батарея салютов «Байконур»: хризантемы, пальмы, короны и мерцающие звёзды."
+      },
+      {
+        id: 12,
+        name: "МОРОЗКО",
+        image: "img/morozko.jpg",
+        price: "12 800 ₸",
+        shots: "24 залпа",
+        caliber: "0.7–0.8\" (18–20 мм)",
+        height: "до 15–25 м",
+        description: "Зимняя батарея салютов «Морозко»: кометы с синими огнями и золотыми россыпями."
+      },
+      {
+        id: 20,
+        name: "РОЖДЕСТВЕНСКАЯ СКАЗКА",
+        image: "img/rojdevstvennayaskazka.jpg",
+        price: "7 500 ₸",
+        shots: "16 залпов",
+        caliber: "0.8–1.2\" (20–30 мм)",
+        height: "до 20–45 м",
+        description: "Батарея салютов «Рождественская сказка»: классические пионы, парчовые короны и плавная смена темпа."
+      },
+      {
+        id: 43,
+        name: "НАПОЛЕОН",
+        image: "img/napoleon.jpeg",
+        price: "12 670 ₸",
+        shots: "19 залпов",
+        caliber: "1.0\" (25 мм)",
+        height: "до 30–35 м",
+        description: "Торжественный салют с императорским размахом: золотые парчовые короны, алые звёзды и громкие трещащие раскрытия."
+      },
+      {
+        id: 44,
+        name: "МОРОЗ",
+        image: "img/moroz.jpeg",
+        price: "12 670 ₸",
+        shots: "19 залпов",
+        caliber: "0.8–1.0\" (20–25 мм)",
+        height: "до 25–30 м",
+        description: "Зимняя батарея в холодной палитре: серебристые ивы, синие звёзды и морозное мерцание в ночном небе."
+      },
+      {
+        id: 45,
+        name: "С НОВЫМ ГОДОМ!",
+        image: "img/snovimgoodom.jpeg",
+        price: "12 670₸",
+        shots: "19 залпов",
+        caliber: "0.8–1.0\" (20–25 мм)",
+        height: "до 25–35 м",
+        description: "Универсальный новогодний салют с классическим набором эффектов: яркие пионы, золотые хвосты и громкий финальный аккорд."
+      },
+      {
+        id: 49,
+        name: "ОЛИМПИЙСКИЙ",
+        image: "img/olimpiskii.jpeg",
+        price: "12 670 ₸",
+        shots: "19 залпов",
+        caliber: "1.0\" (25 мм)",
+        height: "до 30–35 м",
+        description: "Праздничная батарея с яркой сменой цветов и динамичным темпом: синие, зелёные, красные и золотые огни образуют в небе плотные кольца."
+      },
+      {
+        id: 57,
+        name: "ЧИНГИСХАН",
+        image: "img/chingishan.jpeg",
+        price: "12 670 ₸",
+        shots: "19 залпов",
+        caliber: "1.0–1.2\" (25–30 мм)",
+        height: "до 35 м",
+        description: "Мощная батарея с широким разлётом огней: золотые пальмы, багряные звёзды и громкие разрывы в ночном небе."
+      },
+      {
+        id: 18,
+        name: "СНЕЖНЫЙ БУРАН",
+        image: "img/snejniyburan.jpg",
+        price: "9 950 ₸",
+        shots: "16 залпов",
+        caliber: "0.9\" (23 мм)",
+        height: "до 22 м",
+        description: "Батарея салютов «Снежный буран»: серебристые и цветные вспышки с вихревым зимним настроением."
+      },
+      {
+        id: 13,
+        name: "СНЕГИРИ",
+        image: "img/snegiri.jpg",
+        price: "14 400 ₸",
+        shots: "25 залпов",
+        caliber: "0.8\" (20 мм)",
+        height: "до 20 м",
+        description: "Батарея салютов «Снегири»: искристые трассы раскрываются красно-белыми мерцающими сферами и треском."
+      },
+      {
+        id: 47,
+        name: "СУВОРОВ",
+        image: "img/suvorov.jpeg",
+        price: "13 650 ₸",
+        shots: "19 залпов",
+        caliber: "1.0\" (25 мм)",
+        height: "до 30–35 м",
+        description: "Мощная и чёткая батарея салютов: яркие трассы раскрываются крупными рубиновыми и золотыми сферами с энергичным трещащим финалом."
+      },
+      {
+        id: 50,
+        name: "АБЫЛАЙХАН",
+        image: "img/ablayhan.jpeg",
+        price: "13 650 ₸",
+        shots: "19 залпов",
+        caliber: "1.0–1.2\" (25–30 мм)",
+        height: "до 30–35 м",
+        description: "Торжественная батарея с мощными раскрытиями: золотые пальмы, бирюзовые звёзды и насыщенный грохочущий финал."
+      },
+      {
+        id: 51,
+        name: "DAKAR",
+        image: "img/rallidakar.jpeg",
+        price: "13 650 ₸",
+        shots: "19 залпов",
+        caliber: "1.0\" (25 мм)",
+        height: "до 30 м",
+        description: "Скоростной и драйвовый салют: быстрые свистящие кометы, оранжево-красные вспышки и стремительный финал с треском."
+      },
+      {
+        id: 2,
+        name: "ЛЕГИОН",
+        image: "img/legion.jpeg",
+        price: "14 300 ₸",
+        shots: "25 залпов",
+        caliber: "0.8–1.0\" (20–25 мм)",
+        height: "до 25 м",
+        description: "Батарея салютов с несколькими пиротехническими эффектами: яркие хвосты переходят в раскрывающиеся сферы с мерцанием и треском."
+      },
+      {
+        id: 6,
+        name: "КНЯЖЕСКИЙ",
+        image: "img/kniaj.jpeg",
+        price: "14 300 ₸",
+        shots: "25 залпов",
+        caliber: "0.8\" (20 мм)",
+        height: "до 40 м",
+        description: "Торжественная батарея салютов из линейки «Княжеский»: пышные короны и золотые россыпи."
+      },
+      {
+        id: 52,
+        name: "ПОКОЛЕНИЕ НОВОЕ",
+        image: "img/pokolenienovoe.jpeg",
+        price: "14 600 ₸",
+        shots: "19 залпов",
+        caliber: "1.0\" (25 мм)",
+        height: "до 25–30 м",
+        description: "Современный микс ярких неоновых оттенков: лимонные, фиолетовые и бирюзовые раскрытия с резким мерцанием."
+      },
+      {
+        id: 53,
+        name: "ПОСЛЕДНИЙ ДЕНЬ ПОМПЕИ",
+        image: "img/posledniydenpompei.jpeg",
+        price: "14 600 ₸",
+        shots: "19 залпов",
+        caliber: "1.0–1.2\" (25–30 мм)",
+        height: "до 35–40 м",
+        description: "Драматичная и зрелищная батарея: густые огненные потоки, алые пионы, плотный золотой дождь и мощнейшее трещащее завершение."
+      },
+      {
+        id: 21,
+        name: "ГОСПОЖА МЕТЕЛИЦА",
+        image: "img/gospojametelica.jpg",
+        price: "13 120 ₸",
+        shots: "36 залпов",
+        caliber: "0.8–1.0\" (20–25 мм)",
+        height: "до 20–40 м",
+        description: "Батарея салютов «Госпожа Метелица»: метельные трещащие шлейфы, серебристые дожди и яркий финал."
+      },
+      {
+        id: 32,
+        name: "БИАТЛОН",
+        image: "img/biatlon.jpg",
+        price: "3 500 ₸",
+        shots: "10 залпов",
+        caliber: "1.0\" (25 мм)",
+        height: "до 35 м",
+        description: "Скоростная батарея салютов «Биатлон»: серия точных выстрелов с цветными сферами и трещащим завершением."
+      },
+      {
+        id: 25,
+        name: "ФИФОЧКА",
+        image: "img/fif.jpg",
+        price: "14 625 ₸",
+        shots: "19 залпов",
+        caliber: "0.8\" (20 мм)",
+        height: "до 20–25 м",
+        description: "Компактная пиротехническая батарея с быстрыми залпами и яркими вспышками для разогрева вечера."
+      },
+      {
+        id: 1,
+        name: "AVATAR",
+        image: "img/avatar.jpeg",
+        price: "16 250 ₸",
+        shots: "20 залпов",
+        caliber: "0.8\" (20 мм)",
+        height: "до 20 м",
+        description: "Батарея салютов в линейке «Аватар»: цветные трассы раскрываются в плотные купола с эффектным финалом."
+      },
+      {
+        id: 4,
+        name: "EXCITING",
+        image: "img/exciting.jpeg",
+        price: "16 250 ₸",
+        shots: "20 залпов",
+        caliber: "0.8–1.0\" (20–25 мм)",
+        height: "до 25 м",
+        description: "Динамичная батарея салютов для открытых площадок: контрастные цветовые вспышки, кометы и плотный финальный аккорд."
+      },
+      {
+        id: 9,
+        name: "5D",
+        image: "img/5d.jpg",
+        price: "20 000 ₸",
+        shots: "20 залпов",
+        caliber: "1.0\" (25 мм)",
+        height: "до 30 м",
+        description: "Эффектная батарея салютов с объёмным рисунком раскрытия: разноцветные сферы, шлейфы и ускоренный финал."
+      },
+      {
+        id: 5,
+        name: "XXX",
+        image: "img/xxx.jpeg",
+        price: "18 850 ₸",
+        shots: "36 залпов",
+        caliber: "1.0–1.2\" (25–30 мм)",
+        height: "до 30 м",
+        description: "Контрастная батарея салютов с акцентом на темп: быстрые вылеты, искристые шлейфы и насыщенное завершение."
+      },
+      {
+        id: 30,
+        name: "БАЗУКА",
+        image: "img/bazuka.jpg",
+        price: "20 000 ₸",
+        shots: "458 залпов",
+        caliber: "1.0–1.2\" (25–30 мм)",
+        height: "до 35–40 м",
+        description: "Мощная батарея салютов в стиле BAZOOKA: плотные залпы, крупные шары в небе и громкий финальный аккорд."
+      },
+      {
+        id: 29,
+        name: "РОССИЙСКИЙ РУБЛЬ",
+        image: "img/rossiskiyrubl.jpg",
+        price: "4 550 ₸",
+        shots: "8 залпов",
+        caliber: "0.8–1.0\" (20–25 мм)",
+        height: "до 25–35 м",
+        description: "Тематическая батарея салютов с контрастными вспышками, золотым мерцанием и динамичной концовкой."
+      },
+      {
+        id: 31,
+        name: "ДОЛЛАР",
+        image: "img/dollar.jpg",
+        price: "11 700 ₸",
+        shots: "6 залпов",
+        caliber: "0.8–1.0\" (20–25 мм)",
+        height: "до 25–35 м",
+        description: "Тематическая батарея салютов с изумрудно-золотыми раскрытиями, шлейфами и ярким финалом."
+      },
+      {
+        id: 28,
+        name: "ТЕНГЕ",
+        image: "img/tenge.jpg",
+        price: "12 350 ₸",
+        shots: "8 залпов",
+        caliber: "0.8–1.0\" (20–25 мм)",
+        height: "до 25–35 м",
+        description: "Тематическая батарея салютов с золотыми и бирюзовыми эффектами, плотными сферами и праздничным финалом."
+      },
+      {
+        id: 23,
+        name: "С НОВЫМ ГОДОМ!",
+        image: "img/snovimgodom.jpg",
+        price: "8 000 ₸",
+        shots: "20 залпов",
+        caliber: "0.8–1.0\" (20–25 мм)",
+        height: "до 25–35 м",
+        description: "Универсальная новогодняя батарея салютов с набором популярных эффектов: кометы, пионы, мерцание и громкий финал."
+      },
+      {
+        id: 46,
+        name: "ЗИМНЯЯ КРАСОТКА",
+        image: "img/zimnjajakrasotka.jpeg",
+        price: "25 350 ₸",
+        shots: "19 залпов",
+        caliber: "0.8–1.0\" (20–25 мм)",
+        height: "до 25–30 м",
+        description: "Изящная праздничная батарея с нежными серебристо-бирюзовыми переливами, розовыми пионами и мягким золотым дождём."
+      },
+      {
+        id: 10,
+        name: "СНЕГУРОЧКА",
+        image: "img/snegurochka.jpg",
+        price: "9 600 ₸",
+        shots: "16 залпов",
+        caliber: "0.8–1.0\" (20–25 мм)",
+        height: "до 20–45 м",
+        description: "Новогодняя батарея салютов «Снегурочка»: морозные переливы, серебро и выраженный финал."
+      },
+      {
+        id: 19,
+        name: "СНЕЖНАЯ КОРОЛЕВА",
+        image: "img/snejnayakoroleva.jpg",
+        price: "10 400 ₸",
+        shots: "25 залпов",
+        caliber: "0.8\" (20 мм)",
+        height: "до 25–30 м",
+        description: "Батарея салютов «Снежная Королева»: холодные бирюзово-серебряные разрывы и золотые искры."
+      },
+      {
+        id: 42,
+        name: "3D",
+        image: "img/3d.jpeg",
+        price: "37 900 ₸",
+        shots: "19 залпов",
+        caliber: "1.0\" (25 мм)",
+        height: "до 30 м",
+        description: "Эффектная батарея с объёмным рисунком раскрытия в небе: яркие кометы переходят в пышные многоцветные шары с искристыми шлейфами."
+      },
+      {
+        id: 38,
+        name: "ВОСТОЧНЫЙ БАЗАР",
+        image: "img/vostochnibazar.jpeg",
+        price: "39 000 ₸",
+        shots: "25 залпов",
+        caliber: "1.0\" (25 мм)",
+        height: "до 30–35 м",
+        description: "Яркий калейдоскоп насыщенных восточных оттенков: рубиновые пионы, золотые хризантемы и искристые волны с плотным треском в финале."
+      },
+      {
+        id: 54,
+        name: "ШАХ",
+        image: "img/shakh.jpeg",
+        price: "39 000 ₸",
+        shots: "25 залпов",
+        caliber: "1.0\" (25 мм)",
+        height: "до 30–35 м",
+        description: "Роскошная батарея с богатыми золотыми узорами: крупные парчовые сферы, изумрудные огни и эффектная финальная точка."
+      },
+      {
+        id: 36,
+        name: "МАЛАХИТОВАЯ ШКАТУЛКА",
+        image: "img/malahitovayashkatulka.jpg",
+        price: "44 400 ₸",
+        shots: "48 залпов",
+        caliber: "1.1\" (28 мм)",
+        height: "до 35–40 м",
+        description: "Батарея салютов «Малахитовая шкатулка»: пионы, хризантемы, сине-зелёные переливы и выраженный финал."
+      },
+      {
+        id: 7,
+        name: "НОЧНОЙ ГОРОД - 2",
+        image: "img/nochgor.jpg",
+        price: "38 400 ₸",
+        shots: "100 залпов",
+        caliber: "1.0\" (25–30 мм)",
+        height: "до 25–30 м",
+        description: "Многоэффектная батарея салютов «Ночной город - 2»: пальмы, ивы, кометы и трещащие раскрытия в ночном небе."
+      },
+      {
+        id: 55,
+        name: "ДИНАМО",
+        image: "img/dinamo.jpeg",
+        price: "72 800 ₸",
+        shots: "49 залпов",
+        caliber: "1.0\" (25 мм)",
+        height: "до 30–35 м",
+        description: "Энергичная батарея с быстрым ритмом и яркой сине-белой палитрой: серебристые кометы, хризантемы и плотный завершающий аккорд."
+      },
+      {
+        id: 33,
+        name: "ЛЕЗГИНКА",
+        image: "img/lezginka.jpg",
+        price: "73 800 ₸",
+        shots: "88 залпов",
+        caliber: "1.0–1.1\" (25–28 мм)",
+        height: "до 40 м",
+        description: "Темповая батарея салютов «Лезгинка»: яркие кометы, плотные купола и энергичный финал."
+      },
+      {
+        id: 48,
+        name: "ROYAL",
+        image: "img/royal.jpeg",
+        price: "78 000 ₸",
+        shots: "36 залпов",
+        caliber: "1.0–1.2\" (25–30 мм)",
+        height: "до 35–40 м",
+        description: "Статусная батарея с королевской палитрой: густые золотые короны, пурпурные хризантемы и эффектное мерцающее завершение."
+      },
+      {
+        id: 37,
+        name: "ЧУДО НОВОГОДНЕГО САЛЮТА",
+        image: "img/chudonovogodnegosalyta.jpg",
+        price: "120 000 ₸",
+        shots: "100 залпов",
+        caliber: "1.0\" (25 мм)",
+        height: "до 30–35 м",
+        description: "Большой новогодний микс-салют с чередованием цветных хризантем, искристых комет и финального залпа."
+      },
+    ];
+
+    const WHATSAPP_PHONE = '7475186546';
+
+    const catalogGrid = document.getElementById('catalog-grid');
+    const itemsCount = document.getElementById('items-count');
+    const filteredCount = document.getElementById('filtered-count');
+    const catalogSearch = document.getElementById('catalog-search');
+    const shotsFiltersEl = document.getElementById('shots-filters');
+
+    const modalOverlay = document.getElementById('modal-overlay');
+    const modalMedia = document.getElementById('modal-media');
+    const modalTitle = document.getElementById('modal-title');
+    const modalPrice = document.getElementById('modal-price');
+    const modalDescription = document.getElementById('modal-description');
+    const modalShots = document.getElementById('modal-shots');
+    const modalCaliber = document.getElementById('modal-caliber');
+    const modalHeight = document.getElementById('modal-height');
+    const modalAddCartBtn = document.getElementById('modal-add-cart');
+    const modalCloseBtn = document.getElementById('modal-close');
+    const modalOkBtn = document.getElementById('modal-ok');
+
+    const openCartBtn = document.getElementById('open-cart-btn');
+    const floatingCartBtn = document.getElementById('floating-cart-btn');
+    const cartBadge = document.getElementById('cart-badge');
+    const floatingCartBadge = document.getElementById('floating-cart-badge');
+    const cartOverlay = document.getElementById('cart-overlay');
+    const cartCloseBtn = document.getElementById('cart-close');
+    const cartOkBtn = document.getElementById('cart-ok');
+    const cartClearBtn = document.getElementById('cart-clear');
+    const cartWhatsappBtn = document.getElementById('cart-whatsapp-btn');
+    const cartList = document.getElementById('cart-list');
+    const cartSubtitle = document.getElementById('cart-subtitle');
+    const cartTotal = document.getElementById('cart-total');
+    const cartToast = document.getElementById('cart-toast');
+
+    const CART_STORAGE_KEY = 'zvezdniy_zalp_cart_v1';
+    let currentModalId = null;
+    let activeShotsFilter = 'all';
+    let searchQuery = '';
+    let toastTimer = null;
+
+    function isPlaceholderItem(item) {
+      return (
+        item.id >= 58 &&
+        item.id <= 100 &&
+        item.name.trim() === 'ЧУДО НОВОГОДНЕГО САЛЮТА' &&
+        item.image.trim() === 'img/chudonovogodnegosalyta.jpg'
+      );
+    }
+
+    function getActiveFireworks() {
+      return fireworks.filter((item) => !isPlaceholderItem(item));
+    }
+
+    function parsePriceNumber(priceStr) {
+      const digits = String(priceStr || '').replace(/[^\d]/g, '');
+      return digits ? Number(digits) : 0;
+    }
+
+    function formatPrice(num) {
+      return `${Number(num).toLocaleString('ru-RU')} ₸`;
+    }
+
+    function loadCart() {
+      try {
+        const raw = localStorage.getItem(CART_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    let cart = loadCart();
+
+    function saveCart() {
+      try {
+        localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+      } catch (_) {}
+    }
+
+    function showToast(text) {
+      cartToast.textContent = text;
+      cartToast.classList.add('is-visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        cartToast.classList.remove('is-visible');
+      }, 2000);
+    }
+
+    function syncBodyScrollLock() {
+      const anyOpen = modalOverlay.classList.contains('is-open') || cartOverlay.classList.contains('is-open');
+      document.body.style.overflow = anyOpen ? 'hidden' : '';
+    }
+
+    function addToCart(id) {
+      const item = fireworks.find((f) => f.id === Number(id));
+      if (!item) return;
+
+      const existing = cart.find((c) => c.id === item.id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id: item.id, qty: 1 });
+      }
+      saveCart();
+      renderCart();
+      showToast(`Добавлено в корзину: ${item.name}`);
+    }
+
+    function changeCartQty(id, delta) {
+      const idx = cart.findIndex((c) => c.id === Number(id));
+      if (idx === -1) return;
+
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      saveCart();
+      renderCart();
+    }
+
+    function removeFromCart(id) {
+      cart = cart.filter((c) => c.id !== Number(id));
+      saveCart();
+      renderCart();
+    }
+
+    function clearCart() {
+      cart = [];
+      saveCart();
+      renderCart();
+    }
+
+    function buildWhatsAppOrderText(rows, totalSum) {
+      const lines = ['Здравствуйте! Хочу оформить заказ из каталога «Звёздный Залп»:', ''];
+      rows.forEach(({ item, qty, unitPrice }, index) => {
+        lines.push(`${index + 1}. ${item.name} — ${qty} шт. × ${formatPrice(unitPrice)} = ${formatPrice(unitPrice * qty)}`);
+      });
+      lines.push('', `Итого: ${formatPrice(totalSum)}`);
+      return lines.join('\n');
+    }
+
+    function renderCart() {
+      let totalQty = 0;
+      let totalSum = 0;
+
+      const rows = cart
+        .map((entry) => {
+          const item = fireworks.find((f) => f.id === entry.id);
+          if (!item) return null;
+          const unitPrice = parsePriceNumber(item.price);
+          totalQty += entry.qty;
+          totalSum += unitPrice * entry.qty;
+          return { item, qty: entry.qty, unitPrice };
+        })
+        .filter(Boolean);
+
+      cartBadge.textContent = String(totalQty);
+      floatingCartBadge.textContent = String(totalQty);
+      cartSubtitle.textContent = `Товаров: ${totalQty} шт.`;
+      cartTotal.textContent = formatPrice(totalSum);
+
+      if (rows.length === 0) {
+        cartWhatsappBtn.classList.add('is-disabled');
+        cartWhatsappBtn.dataset.waUrl = '';
+        cartList.innerHTML = '<div class="cart-empty">Корзина пока пуста. Нажмите «В корзину» на карточке или внутри «Подробнее».</div>';
+        return;
+      }
+
+      const text = buildWhatsAppOrderText(rows, totalSum);
+      cartWhatsappBtn.classList.remove('is-disabled');
+      cartWhatsappBtn.dataset.waUrl = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(text)}`;
+
+      cartList.innerHTML = rows
+        .map(({ item, qty, unitPrice }) => `
+          <div class="cart-item" data-id="${item.id}">
+            <div class="cart-item-info">
+              <div class="cart-item-name">${item.name}</div>
+              <div class="cart-item-meta">${item.shots} • ${formatPrice(unitPrice)} за шт.</div>
+            </div>
+            <div class="qty-controls">
+              <button class="qty-btn" type="button" data-action="dec" data-id="${item.id}" aria-label="Уменьшить количество">−</button>
+              <span class="qty-value">${qty}</span>
+              <button class="qty-btn" type="button" data-action="inc" data-id="${item.id}" aria-label="Увеличить количество">+</button>
+            </div>
+            <div class="cart-item-price">${formatPrice(unitPrice * qty)}</div>
+            <button class="cart-remove" type="button" data-action="remove" data-id="${item.id}" aria-label="Удалить товар">✕</button>
+          </div>
+        `)
+        .join('');
+    }
+
+    function renderShotsFilters() {
+      const activeItems = getActiveFireworks();
+      const uniqueShots = [...new Set(activeItems.map((item) => item.shots))].sort((a, b) => {
+        const numA = parseInt(a, 10) || 0;
+        const numB = parseInt(b, 10) || 0;
+        return numA - numB || a.localeCompare(b, 'ru');
+      });
+
+      const buttons = ['all', ...uniqueShots];
+      shotsFiltersEl.innerHTML = buttons
+        .map((shots) => {
+          const label = shots === 'all' ? 'Все' : shots;
+          const activeClass = activeShotsFilter === shots ? ' is-active' : '';
+          return `<button class="filter-chip${activeClass}" type="button" data-shots="${shots}">${label}</button>`;
+        })
+        .join('');
+    }
+
+    // Создаёт <img> с аккуратной заглушкой, если файл фото не найден
+    function createProductImage(src, alt) {
+      const img = document.createElement('img');
+      img.src = src;
+      img.alt = alt;
+      img.loading = 'lazy';
+
+      img.addEventListener('error', () => {
+        const fallback = document.createElement('div');
+        fallback.className = 'img-fallback';
+        fallback.innerHTML = `
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+          </svg>
+          <span>Добавьте фото по пути</span>
+          <code>${src}</code>
+        `;
+        if (img.parentNode) {
+          img.parentNode.replaceChild(fallback, img);
+        }
+      });
+
+      return img;
+    }
+
+    // Отрисовка каталога
+    function renderCatalog() {
+      const activeItems = getActiveFireworks();
+      itemsCount.textContent = `В наличии: ${activeItems.length} позиций`;
+
+      const normalizedQuery = searchQuery.trim().toLowerCase();
+      const visibleItems = activeItems.filter((item) => {
+        const matchesShots = activeShotsFilter === 'all' || item.shots === activeShotsFilter;
+        const matchesSearch = !normalizedQuery || item.name.toLowerCase().includes(normalizedQuery);
+        return matchesShots && matchesSearch;
+      });
+
+      filteredCount.textContent = `Показано: ${visibleItems.length} из ${activeItems.length}`;
+      catalogGrid.innerHTML = '';
+
+      if (visibleItems.length === 0) {
+        catalogGrid.innerHTML = '<div class="cart-empty" style="grid-column: 1 / -1;">По выбранному фильтру ничего не найдено.</div>';
+        return;
+      }
+
+      visibleItems.forEach((item) => {
+        const card = document.createElement('article');
+        card.className = 'firework-card';
+
+        const media = document.createElement('div');
+        media.className = 'card-media';
+        media.appendChild(createProductImage(item.image, item.name));
+
+        const badge = document.createElement('span');
+        badge.className = 'shots-badge';
+        badge.textContent = item.shots;
+        media.appendChild(badge);
+
+        const body = document.createElement('div');
+        body.className = 'card-body';
+        body.innerHTML = `
+          <div class="card-top">
+            <h3 class="card-title">${item.name}</h3>
+            <span class="card-price">${item.price}</span>
+          </div>
+          <p class="card-meta">Калибр: ${item.caliber} • Высота: ${item.height}</p>
+          <div class="card-actions">
+            <button class="btn-details" type="button" data-id="${item.id}">Подробнее</button>
+            <button class="btn-card-cart" type="button" data-add-id="${item.id}">В корзину</button>
+          </div>
+        `;
+
+        card.appendChild(media);
+        card.appendChild(body);
+        catalogGrid.appendChild(card);
+      });
+    }
+
+    // Открытие модального окна товара
+    function openModal(id) {
+      const item = fireworks.find((f) => f.id === Number(id));
+      if (!item) return;
+
+      currentModalId = item.id;
+      modalMedia.innerHTML = '';
+      modalMedia.appendChild(createProductImage(item.image, item.name));
+      modalTitle.textContent = item.name;
+      modalPrice.textContent = item.price;
+      modalDescription.textContent = item.description;
+      modalShots.textContent = item.shots;
+      modalCaliber.textContent = item.caliber;
+      modalHeight.textContent = item.height;
+
+      modalOverlay.classList.add('is-open');
+      modalOverlay.setAttribute('aria-hidden', 'false');
+      syncBodyScrollLock();
+    }
+
+    // Закрытие модального окна товара
+    function closeModal() {
+      modalOverlay.classList.remove('is-open');
+      modalOverlay.setAttribute('aria-hidden', 'true');
+      currentModalId = null;
+      syncBodyScrollLock();
+    }
+
+    // Открытие / закрытие корзины
+    function openCart() {
+      renderCart();
+      cartOverlay.classList.add('is-open');
+      cartOverlay.setAttribute('aria-hidden', 'false');
+      syncBodyScrollLock();
+    }
+
+    function closeCart() {
+      cartOverlay.classList.remove('is-open');
+      cartOverlay.setAttribute('aria-hidden', 'true');
+      syncBodyScrollLock();
+    }
+
+    // Фильтры и поиск
+    shotsFiltersEl.addEventListener('click', (e) => {
+      const chip = e.target.closest('.filter-chip');
+      if (!chip) return;
+      activeShotsFilter = chip.dataset.shots;
+      renderShotsFilters();
+      renderCatalog();
+    });
+
+    catalogSearch.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderCatalog();
+    });
+
+    // Клики в каталоге: "Подробнее" и "В корзину"
+    catalogGrid.addEventListener('click', (e) => {
+      const addBtn = e.target.closest('.btn-card-cart');
+      if (addBtn) {
+        addToCart(addBtn.dataset.addId);
+        return;
+      }
+      const btn = e.target.closest('.btn-details');
+      if (btn) {
+        openModal(btn.dataset.id);
+      }
+    });
+
+    // Добавление в корзину из модального окна товара
+    modalAddCartBtn.addEventListener('click', () => {
+      if (currentModalId !== null) {
+        addToCart(currentModalId);
+      }
+    });
+
+    // Явные обработчики закрытия модального окна товара
+    modalOkBtn.addEventListener('click', closeModal);
+    modalCloseBtn.addEventListener('click', closeModal);
+
+    modalOverlay.addEventListener('click', (e) => {
+      if (e.target === modalOverlay) {
+        closeModal();
+      }
+    });
+
+    // Обработчики корзины
+    openCartBtn.addEventListener('click', openCart);
+    floatingCartBtn.addEventListener('click', openCart);
+    cartCloseBtn.addEventListener('click', closeCart);
+    cartOkBtn.addEventListener('click', closeCart);
+    cartClearBtn.addEventListener('click', clearCart);
+
+    cartWhatsappBtn.addEventListener('click', () => {
+      const url = cartWhatsappBtn.dataset.waUrl;
+      if (!url) return;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    });
+
+    cartOverlay.addEventListener('click', (e) => {
+      if (e.target === cartOverlay) {
+        closeCart();
+      }
+    });
+
+    cartList.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-action]');
+      if (!btn) return;
+      const id = Number(btn.dataset.id);
+      const action = btn.dataset.action;
+
+      if (action === 'inc') changeCartQty(id, 1);
+      if (action === 'dec') changeCartQty(id, -1);
+      if (action === 'remove') removeFromCart(id);
+    });
+
+    // Закрытие по клавише Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (cartOverlay.classList.contains('is-open')) {
+          closeCart();
+        } else if (modalOverlay.classList.contains('is-open')) {
+          closeModal();
+        }
+      }
+    });
+
+    renderShotsFilters();
+    renderCatalog();
+    renderCart();
+  </script>
+</body>
+</html>
